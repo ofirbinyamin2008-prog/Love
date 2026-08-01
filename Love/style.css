@@ -1,0 +1,385 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+
+    font-family:'Heebo',sans-serif;
+
+    background:linear-gradient(
+        180deg,
+        #FAF7F2 0%,
+        #F5EFE7 100%
+    );
+
+    overflow-x:hidden;
+
+}
+
+/* ---------- עמודים ---------- */
+
+.page,
+.timer-page{
+
+    width:100%;
+    height:100vh;
+
+    display:flex;
+    flex-direction:column;
+
+    justify-content:center;
+    align-items:center;
+
+    padding:40px;
+
+}
+
+/* ---------- פתק ---------- */
+
+.note{
+
+    position:relative;
+
+    width:340px;
+    height:330px;
+
+    background:#ffffff;
+
+    display:flex;
+    flex-direction:column;
+
+    justify-content:center;
+    align-items:center;
+
+    border:1px solid #E8DFD4;
+
+    box-shadow:0 15px 35px rgba(0,0,0,.08);
+
+    border-radius:4px;
+
+    transform:rotate(-1deg);
+
+}
+
+.tape{
+
+    position:absolute;
+
+    top:-18px;
+    left:50%;
+
+    transform:translateX(-50%) rotate(-5deg);
+
+    width:120px;
+    height:34px;
+
+    background:rgba(233,220,192,.75);
+
+    border-radius:2px;
+
+    opacity:.85;
+
+}
+
+h1{
+
+    font-size:41px;
+
+    font-weight:300;
+
+    line-height:1.6;
+
+    text-align:center;
+
+    color:#3F3F3F;
+
+}
+
+/* ---------- כפתורים ---------- */
+
+button{
+
+    margin-top:45px;
+
+    width:210px;
+
+    height:55px;
+
+    background:white;
+
+    border:1px solid #D9CCBE;
+
+    border-radius:12px;
+
+    color:#5E554C;
+
+    font-size:20px;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+button:hover{
+
+    background:#F4EEE6;
+
+    transform:translateY(-2px);
+
+}
+
+/* ---------- עמוד הטיימר ---------- */
+
+.small-text{
+
+    font-size:28px;
+
+    color:#6A625A;
+
+    margin-bottom:15px;
+
+}
+
+.timer-page h2{
+
+    font-size:58px;
+
+    color:#3F3F3F;
+
+    margin-bottom:30px;
+
+    font-weight:600;
+
+}
+
+#timer{
+
+    font-size:28px;
+
+    color:#8C7565;
+
+    line-height:1.8;
+
+    text-align:center;
+
+    margin-bottom:45px;
+
+}
+
+/* ---------- עמוד המכתב ---------- */
+
+.letter-page{
+
+    width:100%;
+    height:100vh;
+
+    display:flex;
+    flex-direction:column;
+
+    justify-content:center;
+    align-items:center;
+
+    padding:40px;
+
+}
+
+.letter{
+
+    width:360px;
+    max-width:90%;
+
+    background:white;
+
+    border:1px solid #E8DFD4;
+
+    box-shadow:0 15px 35px rgba(0,0,0,.08);
+
+    border-radius:4px;
+
+    padding:35px;
+
+}
+
+.letter h3{
+
+    text-align:center;
+
+    margin-bottom:25px;
+
+    font-size:32px;
+
+    color:#444;
+
+}
+
+.letter-text{
+
+    line-height:2;
+
+    color:#555;
+
+    font-size:18px;
+
+    max-height:320px;
+
+    overflow-y:auto;
+
+}
+
+/* ---------- עמוד הגלריה ---------- */
+
+.gallery-page{
+
+    width:100%;
+    min-height:100vh;
+
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+
+    padding:80px 30px;
+
+}
+
+.gallery-title{
+
+    font-size:44px;
+
+    color:#444;
+
+    font-weight:500;
+
+    margin-bottom:50px;
+
+}
+
+#gallery{
+
+    width:100%;
+    max-width:1100px;
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+
+    gap:28px;
+
+}
+
+.photo{
+
+    background:white;
+
+    padding:12px;
+
+    border:1px solid #E8DFD4;
+
+    box-shadow:0 12px 30px rgba(0,0,0,.08);
+
+    border-radius:4px;
+
+    opacity:0;
+
+    transform:translateY(40px) rotate(var(--rotate));
+
+    animation:fadeIn .7s forwards;
+
+    transition:.3s;
+
+}
+
+.photo:hover{
+
+    transform:scale(1.04) rotate(var(--rotate));
+
+}
+
+.photo img{
+
+    width:100%;
+
+    display:block;
+
+    border-radius:2px;
+
+}
+
+@keyframes fadeIn{
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0) rotate(var(--rotate));
+
+    }
+
+}
+
+/* ---------- עמוד סיום ---------- */
+
+.end-page{
+
+    position:relative;
+
+    width:100%;
+    height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    overflow:hidden;
+
+}
+
+#confetti{
+
+    position:absolute;
+
+    inset:0;
+
+    width:100%;
+
+    height:100%;
+
+}
+
+.end-content{
+
+    position:relative;
+
+    z-index:2;
+
+    text-align:center;
+
+}
+
+.end-content h2{
+
+    font-size:60px;
+
+    color:#444;
+
+    margin-bottom:25px;
+
+}
+
+.end-content p{
+
+    font-size:30px;
+
+    color:#666;
+
+    line-height:2;
+
+}
